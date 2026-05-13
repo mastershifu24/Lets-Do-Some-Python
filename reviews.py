@@ -1,4 +1,5 @@
-# Your boss wants to know: what word do customers say the most in their reviews?
+# Your boss wants to know: 
+# what word do customers say the most in their reviews?
 # If two words tie, go with whichever one showed up first.
 
 def most_frequent_word(sentence):
