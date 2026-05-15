@@ -10,19 +10,34 @@
 # within any 60-second window.
 
 def find_fraud_customers(transactions):
-    #edge case: empty list
     if not transactions:
         return []
 
-    #step 1 - group timestamps by customer_id
-    customer_transactions = {}
-    for transaction in customer_transactions:
+    customer_times = {}
+    for transaction in transactions:
         customer_id = transaction["customer_id"]
         timestamp = transaction["timestamp"]
 
-        if customer_id not in transactions:
-            customer_transactions[customer_id] = []
-        customer_transactions[customer_id].append(timestamp)
+        if customer_id not in customer_times:
+            customer_times[customer_id] = []
+        customer_times[customer_id].append(timestamp)
+
+    fraudulent_customers = []
+    for customer_id, timestamps in customer_times.items():
+        timestamps.sort()
+        window_start = 0
+
+        for window_end in range(len(timestamps)):
+            while timestamps[window_end] - timestamps[window_start] > 60:
+                window_start += 1
+
+            if window_end - window_start + 1 >= 3:
+                fraudulent_customers.append(customer_id)
+                break
+    return fraudulent_customers
+
+
+
 # Test cases:
 transactions1 = [
     {"customer_id": 101, "timestamp": 100, "amount": 50.00},
